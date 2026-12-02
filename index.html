@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><title>English Placement Test | English in Action</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="/assets/config.js"></script><script src="/assets/app.js"></script></head><body>
+<div class="wrap">
+<a class="logo c" href="/"><img class="lg big" src="/assets/logo.png" alt="English in Action" onerror="this.outerHTML='<span class=mk>EA</span><span>English in Action</span>'"></a>
+<p class="mut" style="margin:4px 0 20px;text-align:center">Learn. Practice. Connect. · <i>Where English comes to life.</i></p>
+<div class="card">
+<h1>English Placement Test</h1>
+<p class="tag" style="font-size:20px;margin:0">Discover your English level!</p>
+<p>This test helps our academic team find the right class for you. It covers grammar, vocabulary, reading, listening and writing, from easy to more challenging questions. Answer as well as you can, without a dictionary, translator or help from others.</p>
+<div class="chips"><span>⏱ 40 minutes</span><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>
+<div id="resume" hidden style="background:#eaf0ff;padding:14px;border-radius:10px;margin-bottom:10px">You have a test in progress. <a href="/placement-test"><b>Resume your test →</b></a></div>
+<form id="f">
+<label class="f">Full Name *</label><input type="text" name="name" required autocomplete="name">
+<label class="f">Email Address *</label><input type="email" name="email" required autocomplete="email">
+<label class="f">Phone Number *</label><input type="tel" name="phone" required autocomplete="tel">
+<label class="f">Age <span class="mut">(optional)</span></label><input type="number" name="age" min="5" max="99">
+<p class="mut" style="font-size:14px">⚠ The 40-minute timer starts as soon as you click <b>Start Test</b>. You can only take the test once.</p>
+<button class="btn" id="go" style="width:100%;font-size:18px">Start Test</button>
+<div class="err" id="err"></div>
+</form></div></div>
+<script>
+if(localStorage.getItem('eia_token'))$('#resume').hidden=false;
+$('#f').onsubmit=async e=>{e.preventDefault();const b=$('#go'),er=$('#err');er.textContent='';b.disabled=true;b.textContent='Starting…';
+try{const f=new FormData(e.target),age=parseInt(f.get('age'));
+const r=await rpc('start_test',{p_name:f.get('name'),p_email:f.get('email'),p_phone:f.get('phone'),p_age:isNaN(age)?null:age});
+localStorage.setItem('eia_token',r.token);location.href='/placement-test'}
+catch(x){er.textContent=x.message;b.disabled=false;b.textContent='Start Test'}};
+</script></body></html>
